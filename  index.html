@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agalla Bites | Premium Food Delivery</title>
+    
+    <!-- CSS STYLES -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Navbar Layout */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ff4757;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4757;
+        }
+
+        /* Hamburger Menu Icon */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .menu-toggle .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- MOBILE NAVIGATION BREAKPOINT --- */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 1.5rem 2rem;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+                gap: 1.2rem;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .menu-toggle.open .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .menu-toggle.open .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.open .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+
+        /* Views Configuration */
+        .view {
+            display: none; 
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .view.active {
+            display: block; 
+        }
+
+        /* Premium Home Section Layout */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+        }
+
+        /* Round Hover Profile Wrapper */
+        .chef-profile-card {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chef-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            object-fit: cover;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            cursor: pointer;
+            background-color: #e0e0e0;
+        }
+
+        /* Profile Hover Interactivity */
+        .chef-avatar:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 25px rgba(255, 71, 87, 0.3);
+        }
+
+        .chef-title {
+            font-weight: 700;
+            color: #222;
+            font-size: 1.1rem;
+        }
+
+        .chef-badge {
+            background-color: #ff4757;
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buttons styles */
+        .cta-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.3);
+            background-color: #ff2e43;
+        }
+
+        /* Menu Grid Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            text-align: center;
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .menu-info h3 {
+            font-size: 1.2rem;
+            color: #222;
+        }
+
+        .menu-info p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .menu-price {
+            font-size: 1.20rem;
+            color: #ff4757;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        /* Progress Bar elements */
+        .progress-bar-container {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            width: 100%;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            background-color: #2ed573;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Dynamic Floating WhatsApp Bubble Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            padding: 12px 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Premium Dark Footer Structure */
+        .sexy-footer {
+            background-color: #111215;
+            color: #bcbcbc;
+            padding: 3rem 2rem 1.5rem 2rem;
+            margin-top: auto;
+            text-align: center;
+            border-top: 3px solid #ff4757;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .footer-logo span {
+            color: #ff4757;
+        }
+
+        /* Modern Typography-based Social Link Layout icons */
+        .social-icons-box {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.04);
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        /* Unique hover brand color variables mapping */
+        .social-link.tiktok:hover { background-color: #000000; color: #00f2fe; text-shadow: 2px 0 #fe0979; }
+        .social-link.instagram:hover { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; }
+        .social-link.facebook:hover { background-color: #1877f2; color: #fff; }
+        .social-link.whatsapp:hover { background-color: #25d366; color: #fff; }
+        .social-link.github:hover { background-color: #24292e; color: #fff; }
+
+        .footer-copyright {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 1.5rem;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING WHATSAPP CHAT MODULE -->
+    <a href="https://wa.me/254241375402?text=Hey%20Agalla%20Bites!%20I%20want%20to%20place%20an%20order%20for%20some%20delicious%20food!" class="whatsapp-float" target="_blank">
+        <span>💬 Order via WhatsApp</span>
+    </a>
+
+    <!-- HEADER NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <span class="logo-icon">🍳</span>
+                <div class="logo-text">Agalla Bites</div>
+            </div>
+            
+            <button class="menu-toggle" id="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#" class="nav-btn" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-btn" data-target="menu">Menu</a></li>
+                <li><a href="#" class="nav-btn" data-target="cart">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="#" class="nav-btn" data-target="track">Track Order</a></li>
+                <li><a href="#" class="nav-btn" data-target="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home View -->
+        <section id="home" class="view active">
+            <div class="hero">
+                <h1>Hungry? We've Got You Covered.</h1>
+                <p>Fresh, premium meals curated by master culinary experts, packaged cleanly, and delivered straight to your doorstep.</p>
+                <button class="cta-btn" onclick="navigateTo('menu')">Explore Our Menu</button>
+                
+                <!-- Chef Profile Interaction Section -->
+                <div class="chef-profile-card">
+                    <img src="agalla.png"https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=400&q=80" alt="Chef Agalla" class="chef-avatar">
+                    <div class="chef-title">Chef Agalla</div>
+                    <div class="chef-badge">Head Executive Chef</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu View -->
+        <section id="menu" class="view">
+            <h2>Our Premium Menu</h2>
+            <div class="menu-grid" id="menu-container"></div>
+        </section>
+
+        <!-- Cart View -->
+        <section id="cart" class="view">
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary" style="margin-top: 20px;">
+                <h3>Total: KSh <span id="cart-total">0.00</span></h3>
+                <button id="checkout-btn" class="cta-btn" style="margin-top: 15px;">Place Order</button>
+            </div>
+        </section>
+
+        <!-- Track Order View -->
+        <section id="track" class="view">
+            <h2>Track Your Order</h2>
+            <div class="tracking-card" style="background: white; padding: 2rem; border-radius: 12px; margin-top: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+                <div id="tracking-status">No active orders. Place an order from your cart!</div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact View -->
+        <section id="contact" class="view">
+            <h2>Contact Us</h2>
+            <form id="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');" style="display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin-top: 1.5rem;">
+                <input type="text" placeholder="Your Name" required style="padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                <input type="email" placeholder="Your Email" required style="padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                <textarea placeholder="Your Message" rows="5" required style="padding: 12px; border: 1px solid #ddd; border-radius: 6px;"></textarea>
+                <button type="submit" class="cta-btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- PREMIUM DARK FOOTER -->
+    <footer class="sexy-footer">
+        <div class="footer-content">
+            <div class="footer-logo">Agalla<span> Bites</span></div>
+            
+            <!-- Sleek Stylized Social Grid -->
+            <div class="social-icons-box">
+                <a href="https://tiktok.com" target="_blank" class="social-link tiktok">🎵 TikTok</a>
+                <a href="https://instagram.com" target="_blank" class="social-link instagram">📸 Instagram</a>
+                <a href="https://facebook.com" target="_blank" class="social-link facebook">👍 Facebook</a>
+                <a href="https://wa.me/254141375402" target="_blank" class="social-link whatsapp">💬 WhatsApp</a>
+                <a href="https://github.com" target="_blank" class="social-link github">💻 GitHub</a>
+            </div>
+
+            <div class="footer-copyright">
+                &copy; 2026 Agalla Bites Development Studio. All Rights Reserved. Built with clean CSS layout architecture.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Data State - Unified prices to KSh numbers
+        const menuItems = [
+            { 
+                id: 1, 
+                name: "Classic Cheese Burger", 
+                price: 300.00, 
+                desc: "Juicy flame-grilled beef patty with sharp melted cheddar cheese and house garlic aioli.",
+                img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80"
+            },
+            { 
+                id: 2, 
+                name: "Premium Pepperoni Pizza", 
+                price: 850.00, 
+                desc: "Hand-tossed crust stacked with premium spicy pepperoni strips and fresh strings of mozzarella.",
+                img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=80" 
+            },
+            { 
+                id: 3, 
+                name: "CriWings", 
+                price: 450.00, 
+                desc: "Crispy fried wings tossed uniformly in our signature smoky dark brown honey glaze BBQ sauce.",
+                img: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=500&q=80"
+            },
+            { 
+                id: 4, 
+                name: "Fresh Caesar Salad", 
+                price: 350.00, 
+                desc: "Crisp freshly-harvested organic romaine greens tossed with rich shaved parmesan cheese and croutons.",
+                img: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        // Hamburger Control Linkages
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+            mobileMenuBtn.classList.toggle('open');
+        });
+
+        // Navigation Configs
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetView = button.getAttribute('data-target');
+                navigateTo(targetView);
+
+                navMenu.classList.remove('show');
+                mobileMenuBtn.classList.remove('open');
+            });
+        });
+
+        function navigateTo(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Cards inside Menu Grid layout dynamically
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = menuItems.map(item => `
+                <div class="menu-item">
+                    <img src="${item.img}" alt="${item.name}" class="menu-img">
+                    <div class="menu-info">
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p style="margin-top: 8px;">${item.desc}</p>
+                        </div>
+                        <div>
+                            <div class="menu-price">KSh ${item.price.toFixed(2)}</div>
+                            <button class="cta-btn" style="width: 100%; margin-top: 10px; padding: 0.6rem;" onclick="addToCart(${item.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Actions
+        window.addToCart = function(productId) {
+            const item = menuItems.find(p => p.id === productId);
+            cart.push(item);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+
+            const cartItemsContainer = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = "<p style='color:#666;'>Your shopping cart is currently empty.</p>";
+            } else {
+                cartItemsContainer.innerHTML = cart.map((item, index) => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; background:#fff; padding:15px; border-radius:8px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                        <span style="font-weight:600;">${item.name}</span>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <span style="color:#ff4757; font-weight:700;">KSh ${item.price.toFixed(2)}</span>
+                            <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#999; cursor:pointer; font-weight:bold;">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').innerText = total.toFixed(2);
+        }
+
+        window.removeFromCart = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        // Asynchronous Tracker Simulator
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if(cart.length === 0) {
+                alert("Your cart is empty! Add items from the menu section first.");
+                return;
+            }
+            
+            cart = [];
+            updateCartUI();
+            navigateTo('track');
+            simulateOrderTracking();
+        });
+
+        function simulateOrderTracking() {
+            const statusText = document.getElementById('tracking-status');
+            const progressBar = document.getElementById('progress-bar');
+            
+            statusText.innerText = "Accepting your order at Agalla Bites kitchen...";
+            progressBar.style.width = "20%";
+
+            setTimeout(() => {
+                statusText.innerText = "Chef Agalla is preparing your gourmet selection! 🍳";
+                progressBar.style.width = "50%";
+            }, 3000);
+
+            setTimeout(() => {
+                statusText.innerText = "Rider is dispatching your parcel via courier fast lane! 🚴";
+                progressBar.style.width = "80%";
+            }, 6000);
+
+            setTimeout(() => {
+                statusText.innerText = "Order Successfully Delivered! Bon appétit! 🎉";
+                progressBar.style.width = "100%";
+            }, 9000);
+        }
+
+        // Initialize App core setup
+        renderMenu();
+    </script>
+</body>
+</html>
